@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="app-header">
+            <div>
+                <p class="eyebrow">Organize your day</p>
+                <h1>Task Manager</h1>
+                <p class="subtitle">Add tasks, mark them complete, and remove them when finished.</p>
+            </div>
+            <div class="hero-actions">
+                <button type="button" id="theme-toggle" class="btn btn-secondary" aria-pressed="false" aria-label="Toggle dark mode">Dark mode</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="task-panel" aria-labelledby="task-panel-heading">
+                <div class="form-card">
+                    <h2 id="task-panel-heading">Add a new task</h2>
+                    <form id="task-form" class="task-form">
+                        <label for="task-input">Task description</label>
+                        <div class="input-group">
+                            <input
+                                id="task-input"
+                                name="task"
+                                type="text"
+                                placeholder="e.g. Finish the design review"
+                                aria-describedby="task-help"
+                                required
+                            >
+                            <button type="submit" class="btn btn-primary">Add Task</button>
+                        </div>
+                        <p id="task-help" class="help-text">Press Enter or click Add Task to save.</p>
+                        <div id="task-message" class="task-message" aria-live="polite"></div>
+                    </form>
+                </div>
+
+                <div class="task-list-card">
+                    <div class="task-list-header">
+                        <h2>My Tasks</h2>
+                        <span id="task-count" class="task-count">0 tasks</span>
+                    </div>
+                    <div class="filter-group" role="group" aria-label="Task filters">
+                        <button type="button" class="btn filter-btn active" data-filter="all" aria-pressed="true">All</button>
+                        <button type="button" class="btn filter-btn" data-filter="completed" aria-pressed="false">Completed</button>
+                        <button type="button" class="btn filter-btn" data-filter="pending" aria-pressed="false">Pending</button>
+                    </div>
+                    <ul id="task-list" class="task-list" aria-live="polite"></ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
